@@ -27,5 +27,27 @@ function saveProduct(array &$products): void
     $products[] = $newProduct;
 }
 
+function getProductByLibele(array $products, string $value): int
+{
+    foreach ($products as $index => $product) {
+        if ($product["libele"] == $value) {
+            return $index;
+        }
+    }
+    return -1;
+}
+
+function archiverProduit(array &$products, array &$productsArchived): void
+{
+    $value = saisie("Veuillez renseigner le libellé \n");
+    $indexArchived = getProductByLibele($products, $value);
+
+    if ($indexArchived !== -1) {
+        $productArchived = supprimerProduit($indexArchived, $products);
+        $productsArchived[] = $productArchived;
+    } else {
+        echo "Produit non trouvé\n";
+    }
+}
 
 
