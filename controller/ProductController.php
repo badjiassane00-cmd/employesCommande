@@ -15,12 +15,14 @@ function archiverProduitAction(array &$products, array &$productsArchived): void
     archiverProduit($products, $productsArchived);
 }
 
-function listerProduitsAction(array $products): void
-{
-    afficherListeProduits($products);
-}
+
 
 function listerProduitsArchivesAction(array $productsArchived): void
 {
     afficherListeProduits($productsArchived);
+}
+
+function listerProduitsAction(array $products): void
+{
+    afficherListeProduits($products);
 }
