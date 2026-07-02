@@ -8,3 +8,8 @@ function ajouterClientAction(array &$clients): void
     afficherListeClients($clients);
 }
 
+function listerClientsSansCommandeAction(array $clients, array $commandes): void
+{
+    $clientsSansCommande = getClientsSansCommande($clients, $commandes);
+    afficherListeClients($clientsSansCommande);
+}

@@ -25,4 +25,16 @@ function saveClient(array &$clients): void
     $clients[] = $newClient;
 }
 
+function getClientsSansCommande(array $clients, array $commandes): array
+{
+    $clientsAvecCommande = array_unique(array_column($commandes, 'client'));
+    $clientsSansCommande = [];
 
+    foreach ($clients as $index => $client) {
+        if (!in_array($index, $clientsAvecCommande)) {
+            $clientsSansCommande[] = $client;
+        }
+    }
+
+    return $clientsSansCommande;
+}
